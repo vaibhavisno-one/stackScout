@@ -1,11 +1,5 @@
 import Link from "next/link";
 
-/**
- * Contributor Profile Page
- * Shows preferred stacks and contribution intent.
- * No social metrics (followers, likes) - focus on utility.
- */
-
 export async function generateMetadata({ params }) {
     const { username } = await params;
     return {
@@ -14,7 +8,6 @@ export async function generateMetadata({ params }) {
     };
 }
 
-// Mock contributor data
 const MOCK_CONTRIBUTOR = {
     username: "devjane",
     name: "Jane Developer",
@@ -36,14 +29,12 @@ const MOCK_CONTRIBUTOR = {
 
 export default async function ContributorProfile({ params }) {
     const { username } = await params;
-    const contributor = MOCK_CONTRIBUTOR; // In production: fetch from API
+    const contributor = MOCK_CONTRIBUTOR;
 
     return (
         <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-            {/* Profile header */}
             <header className="mb-8 pb-8 border-b border-zinc-800">
                 <div className="flex items-start gap-6">
-                    {/* Avatar placeholder */}
                     <div className="h-20 w-20 shrink-0 rounded-full bg-zinc-800 flex items-center justify-center">
                         <span className="text-2xl text-zinc-500">
                             {contributor.name.charAt(0)}
@@ -57,7 +48,6 @@ export default async function ContributorProfile({ params }) {
                             <p className="mt-2 text-zinc-400">{contributor.bio}</p>
                         )}
 
-                        {/* Quick info */}
                         <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-zinc-500">
                             {contributor.location && <span>{contributor.location}</span>}
                             <a
@@ -74,7 +64,6 @@ export default async function ContributorProfile({ params }) {
             </header>
 
             <div className="grid gap-8 lg:grid-cols-2">
-                {/* Preferred stacks */}
                 <section>
                     <h2 className="text-lg font-medium text-zinc-100 mb-4">Preferred Stacks</h2>
                     <div className="flex flex-wrap gap-2">
@@ -90,7 +79,6 @@ export default async function ContributorProfile({ params }) {
                     </div>
                 </section>
 
-                {/* Contribution intent */}
                 <section>
                     <h2 className="text-lg font-medium text-zinc-100 mb-4">Contribution Intent</h2>
                     <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-4 space-y-3">
@@ -123,7 +111,6 @@ export default async function ContributorProfile({ params }) {
                 </section>
             </div>
 
-            {/* Recent contributions - factual, not gamified */}
             <section className="mt-8">
                 <h2 className="text-lg font-medium text-zinc-100 mb-4">Recent Contributions</h2>
                 <div className="space-y-2">

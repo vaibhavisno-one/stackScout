@@ -1,9 +1,5 @@
 import Link from "next/link";
 
-/**
- * Footer Component
- * Simple footer with essential links only. No social clutter or vanity metrics.
- */
 export default function Footer() {
     return (
         <footer className="border-t border-zinc-800 bg-zinc-950">

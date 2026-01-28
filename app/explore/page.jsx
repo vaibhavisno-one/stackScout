@@ -1,17 +1,10 @@
 import Link from "next/link";
 
-/**
- * Explore Page
- * Filter-driven layout optimized for fast project scanning.
- * Clear visual hierarchy using spacing and typography only.
- */
-
 export const metadata = {
     title: "Explore Projects – StackScout",
     description: "Browse open-source projects by tech stack, difficulty, and contribution type.",
 };
 
-// Placeholder data - would come from API in production
 const MOCK_PROJECTS = [
     {
         slug: "react-query",
@@ -64,24 +57,20 @@ export default function ExplorePage() {
             </header>
 
             <div className="flex flex-col gap-8 lg:flex-row">
-                {/* Filter sidebar - clear, functional categories */}
                 <aside className="w-full lg:w-64 shrink-0">
                     <div className="sticky top-20 space-y-6">
-                        {/* Stack filter */}
                         <FilterSection title="Tech Stack">
                             {STACKS.map((stack) => (
                                 <FilterOption key={stack} label={stack} name="stack" value={stack.toLowerCase()} />
                             ))}
                         </FilterSection>
 
-                        {/* Difficulty filter */}
                         <FilterSection title="Difficulty">
                             {DIFFICULTIES.map((diff) => (
                                 <FilterOption key={diff} label={diff} name="difficulty" value={diff.toLowerCase()} />
                             ))}
                         </FilterSection>
 
-                        {/* Contribution type filter */}
                         <FilterSection title="Looking For">
                             {CONTRIBUTION_TYPES.map((type) => (
                                 <FilterOption key={type} label={type} name="type" value={type.toLowerCase().replace(" ", "-")} />
@@ -90,7 +79,6 @@ export default function ExplorePage() {
                     </div>
                 </aside>
 
-                {/* Project list - optimized for scanning */}
                 <section className="flex-1">
                     <div className="mb-4 flex items-center justify-between">
                         <p className="text-sm text-zinc-500">{MOCK_PROJECTS.length} projects found</p>
@@ -101,14 +89,12 @@ export default function ExplorePage() {
                         </select>
                     </div>
 
-                    {/* Project cards - clear hierarchy: name > description > tags */}
                     <div className="space-y-4">
                         {MOCK_PROJECTS.map((project) => (
                             <ProjectCard key={project.slug} project={project} />
                         ))}
                     </div>
 
-                    {/* Pagination placeholder */}
                     <div className="mt-8 flex justify-center">
                         <nav className="flex items-center gap-1">
                             <button className="rounded-md px-3 py-1.5 text-sm text-zinc-500 hover:bg-zinc-800 transition-colors">
@@ -163,15 +149,10 @@ function ProjectCard({ project }) {
             href={`/projects/${project.slug}`}
             className="block rounded-lg border border-zinc-800 bg-zinc-900/50 p-4 hover:border-zinc-700 hover:bg-zinc-900 transition-colors"
         >
-            {/* Project name - primary visual weight */}
             <h2 className="text-lg font-medium text-zinc-100">{project.name}</h2>
-
-            {/* Description - secondary, scannable */}
             <p className="mt-1 text-sm text-zinc-400 line-clamp-2">{project.description}</p>
 
-            {/* Metadata row - tertiary, quick reference */}
             <div className="mt-3 flex flex-wrap items-center gap-2">
-                {/* Tech stacks */}
                 {project.stacks.map((stack) => (
                     <span
                         key={stack}
@@ -180,18 +161,12 @@ function ProjectCard({ project }) {
                         {stack}
                     </span>
                 ))}
-
-                {/* Difficulty badge */}
                 <span className="rounded-md bg-zinc-800/50 px-2 py-0.5 text-xs text-zinc-500">
                     {project.difficulty}
                 </span>
-
-                {/* Contribution type */}
                 <span className="rounded-md bg-zinc-800/50 px-2 py-0.5 text-xs text-zinc-500">
                     {project.contributionType}
                 </span>
-
-                {/* Stars - subtle, not vanity */}
                 <span className="ml-auto text-xs text-zinc-500">★ {project.stars}</span>
             </div>
         </Link>

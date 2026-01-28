@@ -1,37 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# StackScout
+
+Discover open-source projects by tech stack, difficulty, and contribution type.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-zinc.svg)](LICENSE)
+
+## Overview
+
+StackScout is a discovery platform that helps developers find open-source projects worth contributing to. Unlike traditional discovery methods that prioritize popularity metrics, StackScout focuses on matching contributors with projects based on:
+
+- **Tech Stack** – Filter by the technologies you work with
+- **Difficulty Level** – Find projects matching your experience
+- **Contribution Type** – Discover work that fits your interests (docs, bugs, features, testing)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/vaibhavisno-one/stackScout.git
+cd stackScout
+
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+| Category   | Technology           |
+|------------|---------------------|
+| Framework  | Next.js (App Router) |
+| Styling    | Tailwind CSS         |
+| Auth       | GitHub OAuth (planned) |
+| Language   | JavaScript/JSX       |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/
+├── page.js                    # Home page
+├── layout.js                  # Root layout
+├── globals.css                # Global styles
+├── components/
+│   ├── Header.jsx             # Navigation header
+│   └── Footer.jsx             # Site footer
+├── explore/
+│   └── page.jsx               # Project discovery
+├── projects/
+│   └── [slug]/
+│       └── page.jsx           # Project detail
+├── submit/
+│   └── page.jsx               # Project submission
+├── u/
+│   └── [username]/
+│       └── page.jsx           # Contributor profile
+├── maintainer/
+│   └── [username]/
+│       └── page.jsx           # Maintainer profile
+├── auth/
+│   └── page.jsx               # Authentication
+└── about/
+    └── page.jsx               # About page
+```
 
-## Deploy on Vercel
+## Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### For Contributors
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# stackScout
+- Browse projects by tech stack, difficulty, and contribution type
+- View structured project pages with setup instructions
+- Find projects actively seeking specific types of contributions
+
+### For Maintainers
+
+- Submit projects with clear contribution requirements
+- Describe what help you need, not market your project
+- Connect with contributors who match your needs
+
+## Design Principles
+
+- **Clarity over flash** – Clean, functional interface
+- **Signal over noise** – Structured information, no vanity metrics
+- **Developer-first** – Built for people who build software
+
+## Contributing
+
+Contributions welcome. Focus areas:
+
+- UX and information architecture
+- Discovery and filtering improvements
+- Accessibility and performance
+
+## License
+
+MIT

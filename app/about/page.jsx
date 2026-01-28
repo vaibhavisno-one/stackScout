@@ -1,11 +1,5 @@
 import Link from "next/link";
 
-/**
- * About Page
- * Clear explanation of what StackScout is and is not.
- * Plain language, no marketing tone or fluff.
- */
-
 export const metadata = {
     title: "About – StackScout",
     description: "What StackScout is and what it isn't. A tool for developers, by developers.",
@@ -17,7 +11,6 @@ export default function AboutPage() {
             <article className="prose prose-invert prose-zinc max-w-none">
                 <h1 className="text-3xl font-semibold text-zinc-100">About StackScout</h1>
 
-                {/* What it is */}
                 <section className="mt-8">
                     <h2 className="text-xl font-medium text-zinc-200">What StackScout Is</h2>
                     <p className="mt-3 text-zinc-400 leading-relaxed">
@@ -40,7 +33,6 @@ export default function AboutPage() {
                     </ul>
                 </section>
 
-                {/* What it isn't */}
                 <section className="mt-10">
                     <h2 className="text-xl font-medium text-zinc-200">What StackScout Is Not</h2>
                     <p className="mt-3 text-zinc-400 leading-relaxed">
@@ -66,7 +58,6 @@ export default function AboutPage() {
                     </ul>
                 </section>
 
-                {/* Philosophy */}
                 <section className="mt-10">
                     <h2 className="text-xl font-medium text-zinc-200">Design Philosophy</h2>
                     <p className="mt-3 text-zinc-400 leading-relaxed">
@@ -81,7 +72,6 @@ export default function AboutPage() {
                     </p>
                 </section>
 
-                {/* For maintainers */}
                 <section className="mt-10">
                     <h2 className="text-xl font-medium text-zinc-200">For Maintainers</h2>
                     <p className="mt-3 text-zinc-400 leading-relaxed">
@@ -99,7 +89,6 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                {/* For contributors */}
                 <section className="mt-10">
                     <h2 className="text-xl font-medium text-zinc-200">For Contributors</h2>
                     <p className="mt-3 text-zinc-400 leading-relaxed">
@@ -118,7 +107,6 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                {/* Open source */}
                 <section className="mt-10 pt-8 border-t border-zinc-800">
                     <p className="text-zinc-500 text-sm">
                         StackScout is open source.{" "}

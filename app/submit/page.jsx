@@ -1,9 +1,3 @@
-/**
- * Submit Project Page
- * Simple form focused on contribution clarity, not promotion.
- * Collects: name, GitHub URL, tech stack, difficulty, contribution needs.
- */
-
 export const metadata = {
     title: "Submit Project – StackScout",
     description: "Submit your open-source project to help contributors discover it.",
@@ -40,11 +34,9 @@ export default function SubmitPage() {
             </header>
 
             <form className="space-y-8">
-                {/* Basic info section */}
                 <section className="space-y-4">
                     <h2 className="text-lg font-medium text-zinc-200">Project Info</h2>
 
-                    {/* Project name */}
                     <div>
                         <label htmlFor="name" className="block text-sm font-medium text-zinc-300 mb-1.5">
                             Project Name
@@ -59,7 +51,6 @@ export default function SubmitPage() {
                         />
                     </div>
 
-                    {/* GitHub URL */}
                     <div>
                         <label htmlFor="github_url" className="block text-sm font-medium text-zinc-300 mb-1.5">
                             GitHub Repository URL
@@ -74,7 +65,6 @@ export default function SubmitPage() {
                         />
                     </div>
 
-                    {/* Short description */}
                     <div>
                         <label htmlFor="description" className="block text-sm font-medium text-zinc-300 mb-1.5">
                             Short Description
@@ -90,7 +80,6 @@ export default function SubmitPage() {
                     </div>
                 </section>
 
-                {/* Tech stack section */}
                 <section className="space-y-4">
                     <h2 className="text-lg font-medium text-zinc-200">Tech Stack</h2>
                     <p className="text-sm text-zinc-400">Select all that apply</p>
@@ -112,7 +101,6 @@ export default function SubmitPage() {
                     </div>
                 </section>
 
-                {/* Difficulty section */}
                 <section className="space-y-4">
                     <h2 className="text-lg font-medium text-zinc-200">Contributor Difficulty</h2>
                     <p className="text-sm text-zinc-400">How experienced should contributors be?</p>
@@ -137,7 +125,6 @@ export default function SubmitPage() {
                     </div>
                 </section>
 
-                {/* Contribution needs section - key differentiator */}
                 <section className="space-y-4">
                     <h2 className="text-lg font-medium text-zinc-200">What Do You Need Help With?</h2>
                     <p className="text-sm text-zinc-400">This helps contributors find work that matches their skills</p>
@@ -158,7 +145,6 @@ export default function SubmitPage() {
                         ))}
                     </div>
 
-                    {/* Specific needs textarea */}
                     <div>
                         <label htmlFor="specific_needs" className="block text-sm font-medium text-zinc-300 mb-1.5">
                             Specific Contribution Needs (Optional)
@@ -173,7 +159,6 @@ export default function SubmitPage() {
                     </div>
                 </section>
 
-                {/* Submit button */}
                 <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-800">
                     <button
                         type="button"

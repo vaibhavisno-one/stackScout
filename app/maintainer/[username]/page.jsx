@@ -1,11 +1,5 @@
 import Link from "next/link";
 
-/**
- * Maintainer Profile Page
- * Shows projects maintained and responsiveness signals.
- * Non-gamified metrics: response time, contribution guidelines quality.
- */
-
 export async function generateMetadata({ params }) {
     const { username } = await params;
     return {
@@ -14,7 +8,6 @@ export async function generateMetadata({ params }) {
     };
 }
 
-// Mock maintainer data
 const MOCK_MAINTAINER = {
     username: "tannerlinsley",
     name: "Tanner Linsley",
@@ -41,7 +34,6 @@ const MOCK_MAINTAINER = {
             stars: "6.2k",
         },
     ],
-    // Non-gamified responsiveness signals
     signals: {
         avgResponseTime: "< 48 hours",
         hasContributingGuide: true,
@@ -54,14 +46,12 @@ const MOCK_MAINTAINER = {
 
 export default async function MaintainerProfile({ params }) {
     const { username } = await params;
-    const maintainer = MOCK_MAINTAINER; // In production: fetch from API
+    const maintainer = MOCK_MAINTAINER;
 
     return (
         <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-            {/* Profile header */}
             <header className="mb-8 pb-8 border-b border-zinc-800">
                 <div className="flex items-start gap-6">
-                    {/* Avatar placeholder */}
                     <div className="h-20 w-20 shrink-0 rounded-full bg-zinc-800 flex items-center justify-center">
                         <span className="text-2xl text-zinc-500">
                             {maintainer.name.charAt(0)}
@@ -80,7 +70,6 @@ export default async function MaintainerProfile({ params }) {
                             <p className="mt-2 text-zinc-400">{maintainer.bio}</p>
                         )}
 
-                        {/* Quick info */}
                         <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-zinc-500">
                             {maintainer.location && <span>{maintainer.location}</span>}
                             <a
@@ -96,7 +85,6 @@ export default async function MaintainerProfile({ params }) {
                 </div>
             </header>
 
-            {/* Projects maintained */}
             <section className="mb-8">
                 <h2 className="text-lg font-medium text-zinc-100 mb-4">Projects Maintained</h2>
                 <div className="space-y-3">
@@ -116,7 +104,6 @@ export default async function MaintainerProfile({ params }) {
                 </div>
             </section>
 
-            {/* Responsiveness signals - non-gamified, factual */}
             <section className="mb-8">
                 <h2 className="text-lg font-medium text-zinc-100 mb-4">Contributor Experience</h2>
                 <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
@@ -144,7 +131,6 @@ export default async function MaintainerProfile({ params }) {
                 </div>
             </section>
 
-            {/* Contact preference */}
             <section>
                 <h2 className="text-lg font-medium text-zinc-100 mb-4">Contact Preference</h2>
                 <p className="text-zinc-400 text-sm">{maintainer.contactPreference}</p>

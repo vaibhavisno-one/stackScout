@@ -1,21 +1,13 @@
 import Link from "next/link";
 
-/**
- * Project Detail Page
- * Structured alternative to a README. Answers: "Should I contribute here?"
- * Sections: Overview, Tech Stack, Setup, Contribution Needs, GitHub Link.
- */
-
 export async function generateMetadata({ params }) {
     const { slug } = await params;
-    // In production, fetch project data here
     return {
         title: `${slug} – StackScout`,
         description: `Project details and contribution guide for ${slug}`,
     };
 }
 
-// Placeholder project data - would come from API
 const MOCK_PROJECT = {
     name: "TanStack Query",
     description: "Powerful asynchronous state management for TS/JS, React, Solid, Vue, Svelte and Angular",
@@ -43,11 +35,10 @@ const MOCK_PROJECT = {
 
 export default async function ProjectPage({ params }) {
     const { slug } = await params;
-    const project = MOCK_PROJECT; // In production: fetch from API using slug
+    const project = MOCK_PROJECT;
 
     return (
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-            {/* Breadcrumb navigation */}
             <nav className="mb-6 text-sm text-zinc-500">
                 <Link href="/explore" className="hover:text-zinc-300 transition-colors">
                     Explore
@@ -56,12 +47,10 @@ export default async function ProjectPage({ params }) {
                 <span className="text-zinc-300">{project.name}</span>
             </nav>
 
-            {/* Project header */}
             <header className="mb-8 border-b border-zinc-800 pb-8">
                 <h1 className="text-3xl font-semibold text-zinc-100">{project.name}</h1>
                 <p className="mt-2 text-lg text-zinc-400">{project.description}</p>
 
-                {/* Quick stats - non-vanity, factual info */}
                 <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-zinc-500">
                     <span>★ {project.stars}</span>
                     <span>•</span>
@@ -77,7 +66,6 @@ export default async function ProjectPage({ params }) {
                     </Link>
                 </div>
 
-                {/* Primary action */}
                 <div className="mt-6 flex flex-wrap gap-3">
                     <a
                         href={project.githubUrl}
@@ -99,17 +87,13 @@ export default async function ProjectPage({ params }) {
                 </div>
             </header>
 
-            {/* Main content grid */}
             <div className="grid gap-8 lg:grid-cols-3">
-                {/* Main content - 2 columns */}
                 <div className="lg:col-span-2 space-y-8">
-                    {/* Overview section */}
                     <section>
                         <h2 className="text-lg font-medium text-zinc-100 mb-3">Overview</h2>
                         <p className="text-zinc-400 leading-relaxed">{project.longDescription}</p>
                     </section>
 
-                    {/* Contribution needs section - key value prop of StackScout */}
                     <section>
                         <h2 className="text-lg font-medium text-zinc-100 mb-3">What They Need Help With</h2>
                         <div className="space-y-3">
@@ -128,7 +112,6 @@ export default async function ProjectPage({ params }) {
                         </div>
                     </section>
 
-                    {/* Setup instructions */}
                     <section>
                         <h2 className="text-lg font-medium text-zinc-100 mb-3">Getting Started</h2>
                         <ol className="space-y-2">
@@ -144,9 +127,7 @@ export default async function ProjectPage({ params }) {
                     </section>
                 </div>
 
-                {/* Sidebar - 1 column */}
                 <aside className="space-y-6">
-                    {/* Tech stack */}
                     <section className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
                         <h3 className="text-sm font-medium text-zinc-300 mb-3">Tech Stack</h3>
                         <div className="flex flex-wrap gap-2">
@@ -162,13 +143,11 @@ export default async function ProjectPage({ params }) {
                         </div>
                     </section>
 
-                    {/* Difficulty */}
                     <section className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
                         <h3 className="text-sm font-medium text-zinc-300 mb-2">Difficulty</h3>
                         <p className="text-zinc-400">{project.difficulty}</p>
                     </section>
 
-                    {/* Quick links */}
                     <section className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
                         <h3 className="text-sm font-medium text-zinc-300 mb-3">Links</h3>
                         <ul className="space-y-2">

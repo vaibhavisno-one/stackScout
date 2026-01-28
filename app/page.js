@@ -1,12 +1,5 @@
 import Link from "next/link";
 
-/**
- * Home Page
- * Single value proposition + search-based discovery.
- * Minimal layout following Linear/Vercel dashboard aesthetic.
- */
-
-// Quick filter stacks - most popular for discovery
 const POPULAR_STACKS = [
   { name: "React", slug: "react" },
   { name: "Python", slug: "python" },
@@ -19,9 +12,7 @@ const POPULAR_STACKS = [
 export default function Home() {
   return (
     <div className="flex min-h-[calc(100vh-3.5rem)] flex-col items-center justify-center px-4">
-      {/* Hero section - focused, no gimmicks */}
       <section className="w-full max-w-2xl text-center">
-        {/* Value proposition - single line, scannable */}
         <h1 className="text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
           Find open-source projects worth contributing to
         </h1>
@@ -31,7 +22,6 @@ export default function Home() {
           No clutter, no friction.
         </p>
 
-        {/* Primary interaction: Search input */}
         <div className="mt-8">
           <form action="/explore" method="get" className="relative">
             <input
@@ -49,7 +39,6 @@ export default function Home() {
           </form>
         </div>
 
-        {/* Quick stack filters - fast discovery */}
         <div className="mt-6">
           <p className="text-sm text-zinc-500 mb-3">Popular stacks</p>
           <div className="flex flex-wrap justify-center gap-2">
@@ -65,7 +54,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Secondary action */}
         <div className="mt-12">
           <Link
             href="/explore"
